@@ -25,6 +25,72 @@ const Card = ({ logo, colors }) => {
 
     const context = React.useContext(Mycontext);
     return (
+        <Button className="w-full sm:w-[48%]">
+            <div
+                style={{ background: `linear-gradient(to right,${colors[0]},${colors[1]})` }}
+                className="w-full h-[200px] p-4 sm:p-6 text-white flex flex-col justify-between rounded-[10px]"
+            >
+                <div className="flex justify-between items-start">
+                    <div className="flex flex-col items-start font-bold normal-case">
+                        <span className="text-sm sm:text-base">Total Users</span>
+                        <span className="text-2xl sm:text-[30px]">277</span>
+                    </div>
+                    <div className="h-[40px] w-[40px] sm:h-[50px] sm:w-[50px] flex justify-center items-center text-[24px] sm:text-[30px]">
+                        {logo}
+                    </div>
+                </div>
+
+                <div className="flex justify-between items-center mt-2 sm:mt-0">
+                    <span className="text-sm sm:text-base">Last Month</span>
+                    <div>
+                        <IconButton
+                            aria-label="more"
+                            id="long-button"
+                            aria-controls={open ? 'long-menu' : undefined}
+                            aria-expanded={open ? 'true' : undefined}
+                            aria-haspopup="true"
+                            onClick={handleClick}
+                        >
+                            <MoreVertIcon style={{ color: 'white' }} />
+                        </IconButton>
+                        <Menu
+                            id="long-menu"
+                            MenuListProps={{
+                                'aria-labelledby': 'long-button',
+                            }}
+                            anchorEl={anchorEl}
+                            open={open}
+                            onClose={handleClose}
+                            slotProps={{
+                                paper: {
+                                    style: {
+                                        maxHeight: ITEM_HEIGHT * 4.5,
+                                        width: '20ch',
+                                    },
+                                },
+                            }}
+                        >
+                            <MenuItem onClick={handleClose}>
+                                <CiTimer className="mr-2 text-sm font-bold" /> Last Day
+                            </MenuItem>
+                            <MenuItem onClick={handleClose}>
+                                <CiTimer className="mr-2 text-sm font-bold" /> Last Week
+                            </MenuItem>
+                            <MenuItem onClick={handleClose}>
+                                <CiTimer className="mr-2 text-sm font-bold" /> Last Month
+                            </MenuItem>
+                            <MenuItem onClick={handleClose}>
+                                <CiTimer className="mr-2 text-sm font-bold" /> Last Year
+                            </MenuItem>
+                        </Menu>
+                    </div>
+                </div>
+            </div>
+        </Button>
+
+    )
+    /*
+    return (
 
 
         <Button style={{width : '48%'}}>
@@ -88,7 +154,7 @@ const Card = ({ logo, colors }) => {
                 </div>
             </div>
         </Button>
-    )
+    )*/
 }
 
 export default Card;

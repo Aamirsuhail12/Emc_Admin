@@ -5,7 +5,7 @@ import './AppResponsive.css';
 import React from 'react';
 import Header from './components/Header';
 import Dashboard from './components/Dashboard';
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useState } from 'react';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import ProductList from './components/ProductList';
@@ -68,7 +68,7 @@ function App() {
           onLoaderFinished={() => setProgress(0)}
           style={{ height: '4px' }}
         />
-        <Snackbar open={alertBox.open} autoHideDuration={6000} onClose={handleClose}>
+        <Snackbar open={alertBox.open} autoHideDuration={5000} onClose={handleClose}>
           <Alert
             onClose={handleClose}
             // severity="success"
@@ -84,7 +84,7 @@ function App() {
         <Routes>
           <Route path='/' element={<Dashboard />} />
           <Route path='/product' element={<ProductList />} />
-          <Route path='/product/view' element={<ProductView />} />
+          <Route path='/product/view/:id' element={<ProductView />} />
           <Route path='/product/upload' element={<ProductUpload />} />
           <Route path='/product/edit/:id' element={<ProductEdit />} />
           <Route path='/login' element={<Login />} />

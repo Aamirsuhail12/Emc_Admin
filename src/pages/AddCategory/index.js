@@ -3,7 +3,7 @@
 import { useContext, useState } from "react";
 import Sidebar from "../../components/Sidebar";
 import { Mycontext } from "../../App";
-import { Button } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import CircularProgress from '@mui/material/CircularProgress';
 
 import { create } from "../../RestApi";
@@ -26,9 +26,9 @@ const Addcategory = () => {
 
         e.preventDefault();
 
-        if (category.name === '' || category.images.length === 0 || category.color === '') {
+        if (category?.name === '' || category?.images?.length === 0 || category?.color === '') {
 
-            context.setalertBox({
+            context?.setalertBox({
                 open: true,
                 msg: 'Please fill all details',
                 color: 'error'
@@ -36,14 +36,14 @@ const Addcategory = () => {
             return;
         }
         setisloading(true);
-        context.setProgress(20);
+        context?.setProgress(20);
 
         try {
             const response = await create('http://localhost:5000/categories/create', category);
             setisloading(false);
-            context.setProgress(100);
+            context?.setProgress(100);
 
-            console.log(response.data);
+            console.log(response?.data);
             context.setalertBox({
                 open: true,
                 color: 'success',
@@ -70,7 +70,7 @@ const Addcategory = () => {
 
         try {
             const form_data = new FormData();
-            Array.from(e.target.files).forEach((file) => {
+            Array.from(e?.target?.files)?.forEach((file) => {
                 // console.log('file',file)
                 form_data.append('images', file)
             })
@@ -82,8 +82,8 @@ const Addcategory = () => {
             });
 
             const response = await uploads('http://localhost:5000/uploads', form_data);
-            console.log('uploaded Files', response.data.urls);
-            const img = [...images_, ...response.data.urls];
+            console.log('uploaded Files', response?.data?.urls);
+            const img = [...images_, ...response?.data?.urls];
             setImages_([...images_, img])
             console.log('images', img)
             setCategory({
@@ -109,7 +109,7 @@ const Addcategory = () => {
     const handleinput = (e) => {
         setCategory({
             ...category,
-            [e.target.name]: e.target.name === 'images' ? [e.target.value] : e.target.value
+            [e.target.name]: e?.target?.name === 'images' ? [e.target.value] : e.target.value
         })
     }
     return (
@@ -118,10 +118,12 @@ const Addcategory = () => {
             <Sidebar />
 
             <div className={`${context.toggle === true ? 'active' : 'notactive'} md:w-[78%] bg-gray-200  ml-[20%] main-content p-4 flex flex-col overflow-hidden`}>
-                <div className="flex justify-between items-center bg-white p-4 rounded-[10px]">
-                    <h2 className="text-[20px] font-semibold">Add Category</h2>
+                <div className="flex justify-between flex-wrap  items-center bg-white p-4 rounded-[10px]">
+                    <h2 className="text-[15px] md:text-[20px] font-semibold">Add Category</h2>
                     <div className="flex justify-center items-center gap-2">
+                        
                         <Button style={{ backgroundColor: '#E5E7EB', color: 'black', textTransform: 'none' }}>Dashboard</Button>
+                        
                         <span>/</span>
                         <Link to='/category/list'>
                             <Button style={{ backgroundColor: '#E5E7EB', color: 'black', textTransform: 'none' }}>Category List</Button>
@@ -142,7 +144,7 @@ const Addcategory = () => {
                         <h1 className="my-2">Media and Published</h1>
                         <div className="my-4 flex gap-3">
                             {
-                                category.images && category.images.map((item,index)=>{
+                                category?.images && category?.images?.map((item,index)=>{
                                     console.log('item',item)
                                     return(
                                         <div key={index} className="h-[200px] w-[200px] border-2 border-dashed rounded-[10px] my-4">

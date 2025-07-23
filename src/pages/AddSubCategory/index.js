@@ -30,7 +30,7 @@ const AddSubcategory = () => {
         e.preventDefault();
         
 
-        if (SubCategory.category === '' || SubCategory.subcategory === '') {
+        if (SubCategory?.category === '' || SubCategory?.subcategory === '') {
 
             context.setalertBox({
                 open: true,
@@ -47,7 +47,7 @@ const AddSubcategory = () => {
             setisloading(false);
             context.setProgress(100);
 
-            console.log('This is sub category',response.data);
+            console.log('This is sub category',response?.data);
             context.setalertBox({
                 open: true,
                 color: 'success',
@@ -76,14 +76,14 @@ const AddSubcategory = () => {
     const handleinput = (e) => {
         setSubCategory({
             ...SubCategory,
-            [e.target.name]: e.target.value
+            [e.target?.name]: e.target?.value
         })
     }
 
     const GetCategory = async ()=>{
         try {
             const response = await getAll('http://localhost:5000/categories?page=-1')
-            setCategory(response.data.categories)
+            setCategory(response?.data?.categories)
         } catch (error) {
             
             console.log('Error in getting category',error);
@@ -98,8 +98,8 @@ const AddSubcategory = () => {
             <Sidebar />
 
             <div className={`${context.toggle === true ? 'active' : 'notactive'} md:w-[78%] bg-gray-200  ml-[20%] main-content p-4 flex flex-col overflow-hidden`}>
-                <div className="flex justify-between items-center bg-white p-4 rounded-[10px]">
-                    <h2 className="text-[20px] font-semibold">Add Sub Category</h2>
+                <div className="flex justify-between items-center flex-wrap bg-white p-4 rounded-[10px]">
+                    <h2 className="text-[15px] md:text-[20px] font-semibold">Add Sub Category</h2>
                     <div className="flex justify-center items-center gap-2">
                         <Button style={{ backgroundColor: '#E5E7EB', color: 'black', textTransform: 'none' }}>Dashboard</Button>
                         <span>/</span>
@@ -124,15 +124,15 @@ const AddSubcategory = () => {
                             >
                                 <MenuItem value=""> <em>None</em></MenuItem>
                                 {
-                                    category && category.map((item) => {
-                                        return <MenuItem key={item._id} value={item._id}>{item.name}</MenuItem>
+                                    category && category?.map((item) => {
+                                        return <MenuItem key={item?._id} value={item?._id}>{item?.name}</MenuItem>
                                     })
                                 }
                             </Select>
                         </div>
                         <div className="my-4">
                             <h1 className="my-2">SubCategory</h1>
-                            <input type="text" name="subcategory" value={SubCategory.subcategory} onChange={handleinput} className="w-full h-[60px] bg-gray-100 outline-none border-2 p-4 rounded-[5px]" />
+                            <input type="text" name="subcategory" value={SubCategory?.subcategory} onChange={handleinput} className="w-full h-[60px] bg-gray-100 outline-none border-2 p-4 rounded-[5px]" />
                         </div>
 
                         <div className="my-4">

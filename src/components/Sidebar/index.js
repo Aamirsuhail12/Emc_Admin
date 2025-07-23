@@ -21,8 +21,9 @@ const Sidebar = () => {
     const [activebtn, setactivebtn] = useState(0);
     const [open, setopen] = useState(false);
     const context = useContext(Mycontext);
+    
     return (
-        <div className={`${context.toggle === true ? 'active' : 'notactive'}  md:w-[22%] sidebar fixed left-0 h-screen overflow-y-auto px-4`}>
+        <div className={`${context?.toggle === true ? 'active' : 'notactive'}  md:w-[22%] sidebar fixed top-[75px] left-0 h-screen overflow-y-auto px-4`}>
             <ul className="overflow-y-scroll max-h-[100vh] h-[100%]">
                 <li>
                     <Link to='/'>
@@ -60,7 +61,7 @@ const Sidebar = () => {
                         activebtn === 1 && open &&
                         <div className="flex flex-col gap-3 border-l border-gray-800 px-4 py-4 mx-8 opacity-[0.7]">
                             <Link to="/product"><span className="hover:text-blue-800 hover:underline">Product List</span></Link>
-                            <Link to="/product/view"><span className="hover:text-blue-800 hover:underline">Product View</span></Link>
+                            {/* <Link to="/product/view"><span className="hover:text-blue-800 hover:underline">Product View</span></Link> */}
                             <Link to="/product/upload"><span className="hover:text-blue-800 hover:underline">Product Upload</span></Link>
                         </div>
                     }
@@ -204,6 +205,7 @@ const Sidebar = () => {
             </ul>
         </div>
     )
+    
 }
 
 export default Sidebar;

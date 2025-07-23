@@ -3,6 +3,11 @@
     padding: 0;
 }
 
+.space {
+  @apply mx-4 mb-4 sm:mx-8 md:mb-4 md:mx-12;
+}
+
+
 .btn {
     height: 40px !important;
     width: 40px !important;
@@ -73,6 +78,7 @@ table {
     transition: all 0.5s ease-in-out;
 }
 
+
 .main-content.active {
     width: 100% !important;
     margin-left: 0px !important;
@@ -82,13 +88,30 @@ table {
 .sidebar.notactive {
     visibility: visible !important;
     opacity: 1 !important;
-    width: 20% !important;
+    width: 50% !important;
     transition: all 0.5s ease-in-out !important;
+    z-index: 10 !important;
+    background-color: white;
+    color: black;
+}
+
+@media(min-width : 768px) {
+    .sidebar.notactive {
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 20% !important;
+        transition: all 0.5s ease-in-out !important;
+        z-index: 10 !important;
+        background-color: white;
+        color: black;
+    }
 }
 
 
 .main-content.notactive {
-    width: 80% !important;
+    /* width: 80% !important; */
+    width: 100% !important;
     margin-left: 20% !important;
     transition: all 0.5s ease-in-out !important;
+
 }

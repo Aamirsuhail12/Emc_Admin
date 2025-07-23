@@ -19,11 +19,11 @@ const GetCategory = () => {
 
         context.setProgress(20);
         try {
-            const response = await getAll('http://localhost:5000/subcategory?page=1&PerPage=5');
-            setSubCategorylist(response.data.subcategory);
-            setTotalPage(response.data.totalPage);
+            const response = await getAll('http://localhost:5000/subcategory?page=1&PerPage=5&category=""');
+            setSubCategorylist(response?.data?.subcategory);
+            setTotalPage(response?.data?.totalPage);
             context.setProgress(100);
-            console.log('res ',response.data.subcategory);
+            console.log('res ',response?.data?.subcategory);
         } catch (error) {
             console.log(error);
         }
@@ -33,7 +33,7 @@ const GetCategory = () => {
         try {
 
             const response = await deletes(`http://localhost:5000/subcategory/${id}`)
-            console.log(response.data);
+            console.log(response?.data);
             subcategoryList();
 
         } catch (error) {
@@ -45,8 +45,8 @@ const GetCategory = () => {
         context.setProgress(20);
         try {
             const response = await getAll(`http://localhost:5000/subcategory?page=${page}&PerPage=5`);
-            setSubCategorylist(response.data.subcategory);
-            console.log('subc',response.data.subcategory)
+            setSubCategorylist(response?.data?.subcategory);
+            console.log('subc',response?.data?.subcategory)
             context.setProgress(100);
             console.log(page);
         } catch (error) {
@@ -81,18 +81,18 @@ const GetCategory = () => {
                             </thead>
                             <tbody>
                                 {
-                                    subcategorylist.map((item, index) => {
+                                    subcategorylist?.map((item, index) => {
                                         return <tr className="odd:bg-gray-100 even:bg-white" key={index}>
-                                            <td style={{ border: '1px solid black' }} className="w-[25%] p-4">{<img src={item.category.images[0]} alt="Image not found" className="h-[70px] w-[70px] m-auto" />}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[25%] p-4">{<img src={item?.category?.images[0]} alt="Image not found" className="h-[70px] w-[70px] m-auto" />}</td>
 
                                             <td style={{ border: '1px solid black' }} className="w-[25%] p-4">{item?.category?.name}</td>
-                                            <td style={{ border: '1px solid black' }} className="w-[25%] p-4">{item.subcategory}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[25%] p-4">{item?.subcategory}</td>
 
                                             <td style={{ border: '1px solid black' }} className="w-[25%] p-4">
                                                 <div className="flex items-center gap-2">
-                                                  <Link to={`/subcategory/edit/${item._id}`}>  <Button style={{ backgroundColor: '#bbf7d0', minWidth: '40px' }}><FaPencil style={{ color: 'green', fontSize: '20px' }} /></Button></Link>
+                                                  <Link to={`/subcategory/edit/${item?._id}`}>  <Button style={{ backgroundColor: '#bbf7d0', minWidth: '40px' }}><FaPencil style={{ color: 'green', fontSize: '20px' }} /></Button></Link>
                                                     <Button onClick={() => {
-                                                        deleteSubCategory(item._id)
+                                                        deleteSubCategory(item?._id)
                                                     }} style={{ backgroundColor: '#fecaca', minWidth: '40px' }}><MdDelete style={{ color: 'red', fontSize: '20px' }} /></Button>
                                                    
                                                 </div>

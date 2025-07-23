@@ -18,7 +18,7 @@ import { MdDelete } from "react-icons/md";
 import Pagination from '@mui/material/Pagination';
 import { Mycontext } from "../../App";
 import Sidebar from "../Sidebar";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 import { useState } from "react";
 import { getAll, deletes } from "../../RestApi";
@@ -34,11 +34,11 @@ const Dashboard = () => {
     const [totalPage, setTotalPage] = useState(null);
 
     const handleChangeShow = (event) => {
-        setshow(event.target.value);
+        setshow(event?.target?.value);
     };
 
     const handleChangeCategory = (event) => {
-        setcategory(event.target.value);
+        setcategory(event?.target?.value);
     }
 
     const data = [
@@ -59,9 +59,9 @@ const Dashboard = () => {
 
         try {
             const response = await getAll('http://localhost:5000/products?page=1')
-            setTotalPage(response.data.totalPage)
-            console.log('products', response.data.products);
-            setProducts(response.data.products);
+            setTotalPage(response?.data?.totalPage)
+            console.log('products', response?.data?.products);
+            setProducts(response?.data?.products);
         } catch (error) {
             console.log('Error in Getting Products.', error);
         }
@@ -71,8 +71,8 @@ const Dashboard = () => {
 
         try {
             const response = await getAll(`http://localhost:5000/products?page=${page}&PerPage=4`)
-            setTotalPage(response.data.totalPage)
-            setProducts(response.data.products);
+            setTotalPage(response?.data?.totalPage)
+            setProducts(response?.data?.products);
         } catch (error) {
             console.log('Error in Pagination', error);
         }
@@ -80,7 +80,7 @@ const Dashboard = () => {
     const DeleteProduct = async (id) => {
         try {
             const response = await deletes(`http://localhost:5000/products/${id}`);
-            console.log(response.data);
+            console.log(response?.data);
             getProducts();
         } catch (error) {
             console.log('Error in deleting product.', error)
@@ -91,20 +91,23 @@ const Dashboard = () => {
         context.setheadershow(true);
         getProducts();
     }, [])
+  
+    
     return (
         <div className="flex w-full body_ mt-[60px]">
-
-            <Sidebar />
-
-            <div className={`${context.toggle === true ? 'active' : 'notactive'} md:w-[78%] bg-gray-200  ml-[20%] main-content p-4 flex flex-col overflow-hidden`}>
-                <div className="flex items-center">
-                    <div className="md:w-[68%] flex flex-wrap  gap-1 ">
+             
+             
+             <Sidebar />
+           
+            <div className={`${context.toggle === true ? 'active' : 'notactive'} w-full md:w-[78%] bg-gray-200  ml-[20%] main-content p-4 flex flex-col overflow-hidden`}>
+                <div className="flex items-center flex-wrap">
+                    <div className="w-full md:w-[68%] flex flex-wrap  gap-1 ">
                         <Card logo={<FaCircleUser />} colors={['#15803D', '#4ADE80']} />
                         <Card logo={<FaCartShopping />} colors={['#a16207', '#facc15']} />
                         <Card logo={<FaBagShopping />} colors={['#1D4ED8', '#60A5FA']} />
                         <Card logo={<BsStars />} colors={['#BE185D', '#F472B6']} />
                     </div>
-                    <div className="md:w-[32%] h-[97%] bg-blue-600 rounded-[10px] p-8 text-white flex flex-col gap-10">
+                    <div className="w-full md:w-[32%] hidden md:block h-[100%] bg-blue-600 rounded-[10px] p-8 text-white flex flex-col gap-10">
                         <div className="flex justify-between items-start">
                             <div className="flex flex-col gap-2">
                                 <span className="font-semibold">Total Sales</span>
@@ -184,18 +187,18 @@ const Dashboard = () => {
                             </thead>
                             <tbody>
                                 {
-                                    products.map((item, index) => {
+                                    products?.map((item, index) => {
                                         return <tr className="odd:bg-gray-100 even:bg-white" key={index}>
-                                            <td style={{ border: '1px solid black' }} className="w-[10%] p-4">{item.name}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[10%] p-4">{item?.name}</td>
 
-                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item.category.name}</td>
-                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item.subcategory.subcategory}</td>
-                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item.brand}</td>
-                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item.price}</td>
-                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item.rating}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item?.category?.name}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item?.subcategory?.subcategory}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item?.brand}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item?.price}</td>
+                                            <td style={{ border: '1px solid black' }} className="w-[5%] p-4">{item?.rating}</td>
                                             <td style={{ border: '1px solid black' }} className="w-[15%] p-4">
                                                 {
-                                                    item.RAM && item.RAM.map((mem) => {
+                                                    item?.RAM && item?.RAM?.map((mem) => {
                                                         return (
                                                             <div className="bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded-full inline-block mr-1 mb-1">{mem}</div>
                                                         )
@@ -205,7 +208,7 @@ const Dashboard = () => {
 
                                             <td style={{ border: '1px solid black' }} className="w-[15%] p-4">
                                                 {
-                                                    item.weight && item.weight.map((w) => {
+                                                    item?.weight && item?.weight?.map((w) => {
                                                         return (
                                                             <div className="bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded-full inline-block mr-1 mb-1">{w}</div>
                                                         )
@@ -215,7 +218,7 @@ const Dashboard = () => {
 
                                             <td style={{ border: '1px solid black' }} className="w-[15%] p-4">
                                                 {
-                                                    item.size && item.size.map((s) => {
+                                                    item?.size && item?.size?.map((s) => {
                                                         return (
                                                             <div className="bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded-full inline-block mr-1 mb-1">{s}</div>
                                                         )
@@ -225,9 +228,9 @@ const Dashboard = () => {
 
                                             <td style={{ border: '1px solid black' }} className="w-[20%] p-4">
                                                 <div className="flex items-center gap-2">
-                                                    <Link to={`/product/view`}><Button style={{ backgroundColor: '#e9d5ff', minWidth: '40px' }}><FaEye style={{ color: 'purple', fontSize: '20px' }} /></Button></Link>
-                                                    <Link to={`/product/edit/${item._id}`}> <Button style={{ backgroundColor: '#bbf7d0', minWidth: '40px' }}><FaPencil style={{ color: 'green', fontSize: '20px' }} /></Button></Link>
-                                                    <Button onClick={() => { DeleteProduct(item._id) }} style={{ backgroundColor: '#fecaca', minWidth: '40px' }}><MdDelete style={{ color: 'red', fontSize: '20px' }} /></Button>
+                                                    <Link to={`/product/view/${item?._id}`}><Button style={{ backgroundColor: '#e9d5ff', minWidth: '40px' }}><FaEye style={{ color: 'purple', fontSize: '20px' }} /></Button></Link>
+                                                    <Link to={`/product/edit/${item?._id}`}> <Button style={{ backgroundColor: '#bbf7d0', minWidth: '40px' }}><FaPencil style={{ color: 'green', fontSize: '20px' }} /></Button></Link>
+                                                    <Button onClick={() => { DeleteProduct(item?._id) }} style={{ backgroundColor: '#fecaca', minWidth: '40px' }}><MdDelete style={{ color: 'red', fontSize: '20px' }} /></Button>
                                                 </div>
                                             </td>
                                         </tr>
@@ -244,6 +247,7 @@ const Dashboard = () => {
             </div>
         </div>
     )
+    
 }
 
 export default Dashboard;

@@ -31,7 +31,7 @@ const EditSubCategory = () => {
         e.preventDefault();
         
 
-        if (SubCategory.category === '' || SubCategory.subcategory === '') {
+        if (SubCategory?.category === '' || SubCategory?.subcategory === '') {
 
             context.setalertBox({
                 open: true,
@@ -48,7 +48,7 @@ const EditSubCategory = () => {
             setisloading(false);
             context.setProgress(100);
 
-            console.log('This is sub category',response.data);
+            console.log('This is sub category',response?.data);
             context.setalertBox({
                 open: true,
                 color: 'success',
@@ -83,7 +83,7 @@ const EditSubCategory = () => {
     const GetCategory = async ()=>{
         try {
             const response = await getAll('http://localhost:5000/categories?page=-1')
-            setCategory(response.data.categories)
+            setCategory(response?.data?.categories)
         } catch (error) {
             
             console.log('Error in getting category',error);
@@ -95,10 +95,10 @@ const EditSubCategory = () => {
         
         const response = await get(`http://localhost:5000/subcategory/${id}`)
         setSubCategory({
-            category: response.data.category._id,  // assuming response.data.category is an object
-            subcategory: response.data.subcategory
+            category: response?.data?.category?._id,  // assuming response.data.category is an object
+            subcategory: response?.data?.subcategory
           });
-        console.log('sub cat',response.data)
+        console.log('sub cat',response?.data)
        } catch (error) {
         
         console.log('Error in getting editable sub category',error);
@@ -114,8 +114,8 @@ const EditSubCategory = () => {
             <Sidebar />
 
             <div className={`${context.toggle === true ? 'active' : 'notactive'} md:w-[78%] bg-gray-200  ml-[20%] main-content p-4 flex flex-col overflow-hidden`}>
-                <div className="flex justify-between items-center bg-white p-4 rounded-[10px]">
-                    <h2 className="text-[20px] font-semibold">Edit Sub Category</h2>
+                <div className="flex justify-between items-center flex-wrap bg-white p-4 rounded-[10px]">
+                    <h2 className="text-[15px] md:text-[20px] font-semibold">Edit Sub Category</h2>
                     <div className="flex justify-center items-center gap-2">
                         <Button style={{ backgroundColor: '#E5E7EB', color: 'black', textTransform: 'none' }}>Dashboard</Button>
                         <span>/</span>
@@ -140,7 +140,7 @@ const EditSubCategory = () => {
                             >
                                 <MenuItem value=""> <em>None</em></MenuItem>
                                 {
-                                    category && category.map((item) => {
+                                    category && category?.map((item) => {
                                         return <MenuItem key={item._id} value={item._id}>{item.name}</MenuItem>
                                     })
                                 }
