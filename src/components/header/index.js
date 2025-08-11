@@ -18,7 +18,7 @@ import { RiLockPasswordFill } from "react-icons/ri";
 import { MdOutlineLogout } from "react-icons/md";
 import { Link } from "react-router-dom";
 import { create, get } from "../../RestApi";
-import { Box } from '@mui/material'
+
 const Header = () => {
 
     const context = useContext(Mycontext);
@@ -156,12 +156,16 @@ const Header = () => {
                                 transformOrigin={{ vertical: 'top', horizontal: 'left' }}
                                 style={{ top: '45px' }}
                             >
+
                                 <MenuItem onClick={handleClose} className="gap-2">
                                     <FaUserPlus className="text-lg opacity-70" /> My Account
                                 </MenuItem>
-                                <MenuItem onClick={handleClose} className="gap-2">
-                                    <RiLockPasswordFill className="text-lg opacity-70" /> Reset Password
-                                </MenuItem>
+
+                                <Link to='/orders'>
+                                    <MenuItem onClick={handleClose} className="gap-2">
+                                        <RiLockPasswordFill className="text-lg opacity-70" />ALL Orders
+                                    </MenuItem>
+                                </Link>
                                 <MenuItem
                                     onClick={() => {
                                         handleClose();

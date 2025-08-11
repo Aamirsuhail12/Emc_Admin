@@ -1,6 +1,6 @@
 import { Button } from "@mui/material";
 
-import { FaCircleUser, FaRoad } from "react-icons/fa6";
+import { FaCircleUser } from "react-icons/fa6";
 import { FaCartShopping } from "react-icons/fa6";
 import { FaBagShopping } from "react-icons/fa6";
 import { BsStars } from "react-icons/bs";

@@ -11,8 +11,7 @@ import { get, getAll, update, uploads } from "../../RestApi";
 import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
 import { ImFilePicture } from "react-icons/im";
-import { useNavigate, useParams } from "react-router";
-import { PiCoinsBold } from "react-icons/pi";
+import { useParams } from "react-router";
 
 
 const ProductEdit = () => {

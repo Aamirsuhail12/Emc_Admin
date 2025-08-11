@@ -119,9 +119,7 @@ const Sidebar = () => {
                     {
                         activebtn === 3 && open &&
                         <div className="flex flex-col gap-3 border-l border-gray-800 px-4 py-4 mx-8 opacity-[0.7]">
-                            <Link to="#"><span className="hover:text-blue-800 hover:underline">Order List</span></Link>
-                            <Link to="#"><span className="hover:text-blue-800 hover:underline">Order View</span></Link>
-                            <Link to="#"><span className="hover:text-blue-800 hover:underline">Order Upload</span></Link>
+                            <Link to="/orders"><span className="hover:text-blue-800 hover:underline">Order List</span></Link>
                         </div>
                     }
                 </li>

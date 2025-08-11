@@ -22,6 +22,7 @@ import AddSubcategory from './pages/AddSubCategory';
 import GetSubCategory from './pages/GetSubCategory'
 import EditCategory from './pages/EditCategory';
 import EditSubCategory from './pages/EditSubCategory';
+import Order from './pages/order';
 const Mycontext = createContext();
 function App() {
 
@@ -95,6 +96,7 @@ function App() {
           <Route path='/subcategory/add' element={<AddSubcategory />} />
           <Route path='/subcategory/list' element={<GetSubCategory />} />
           <Route path='/subcategory/edit/:id' element={<EditSubCategory />} />
+          <Route path='/orders' element={<Order />} />
         </Routes>
       </>
     </Mycontext.Provider>

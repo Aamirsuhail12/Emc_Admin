@@ -5,6 +5,7 @@ import axios from "axios";
 export const uploads = async (url, data) => {
 
     try {
+        // const response = await axios.post(url, data,{headers : {"Content-Type" : 'multipart/form-data'}}, { timeout: 80000});
         const response = await axios.post(url, data);
         return response;
     } catch (error) {
@@ -31,7 +32,9 @@ export const create = async (url, data) => {
 export const getAll = async (url) => {
 
     try {
-        const response = await axios.get(url);
+        const response = await axios.get(url,{
+            withCredentials : true
+        });
         return response;
     } catch (error) {
         throw error;// Throwing the error to handle it where the function is called
