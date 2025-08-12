@@ -201,6 +201,8 @@ const Header = () => {
             </div>
         </div>
     );
+}
+    export default Header;
 
     /*
     return (
@@ -304,6 +306,4 @@ const Header = () => {
             </div>
         </div>
     )*/
-}
 
-export default Header;
