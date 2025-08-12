@@ -39,7 +39,7 @@ const Order = () => {
     const getOrders = async () => {
 
         try {
-            const response = await getAll(`http://localhost:5000/orders?all=true`)
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/orders?all=true`)
             console.log('orders', response?.data?.orders);
             setOrders(response?.data?.orders);
         } catch (error) {
@@ -60,7 +60,7 @@ const Order = () => {
                 return;
             }
 
-            const response = await axios.patch(`http://localhost:5000/orders/${id}`, { orderStatus: 'delivered' }, {
+            const response = await axios.patch(`${process.env.REACT_APP_SERVER_URL}/orders/${id}`, { orderStatus: 'delivered' }, {
                 withCredentials: true,
                 'content-type': 'application/json'
             })

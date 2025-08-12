@@ -77,7 +77,7 @@ const ProductUpload = () => {
         setIsloading(true);
 
         try {
-            const response = await create('http://localhost:5000/products/create', product);
+            const response = await create(`${process.env.REACT_APP_SERVER_URL}/products/create`, product);
 
             console.log("Response:", response?.data);
             context.setalertBox({
@@ -152,7 +152,7 @@ const ProductUpload = () => {
     const CategoryList = async () => {
 
         try {
-            const response = await getAll('http://localhost:5000/categories?page=-1');
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/categories?page=-1`);
             setCategory(response?.data?.categories);
             console.log(response?.data?.categories);
         } catch (error) {
@@ -162,7 +162,7 @@ const ProductUpload = () => {
     const SubCategoryList = async () => {
 
         try {
-            const response = await getAll('http://localhost:5000/subcategory?page=-1');
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/subcategory?page=-1`);
             setSubCategory(response?.data?.subcategory);
             console.log('This is sub cat', response?.data?.subcategory);
         } catch (error) {
@@ -185,7 +185,7 @@ const ProductUpload = () => {
                 msg: "Image uploading....",
             });
 
-            const response = await uploads('http://localhost:5000/uploads', form_data);
+            const response = await uploads(`${process.env.REACT_APP_SERVER_URL}/uploads`, form_data);
             console.log('uploaded Files', response?.data?.urls);
             const img = [...images_, ...response?.data?.urls];
             setImages_([...images_, img])
@@ -345,6 +345,11 @@ const ProductUpload = () => {
                                     <MenuItem value="4GB">4GB</MenuItem>
                                     <MenuItem value="8GB">8GB</MenuItem>
                                     <MenuItem value="16GB">16GB</MenuItem>
+                                    <MenuItem value="32GB">32GB</MenuItem>
+                                    <MenuItem value="64GB">64GB</MenuItem>
+                                    <MenuItem value="128GB">128GB</MenuItem>
+                                    <MenuItem value="256GB">256GB</MenuItem>
+                                    <MenuItem value="512GB">512GB</MenuItem>
                                 </Select>
                             </div>
 
@@ -375,7 +380,13 @@ const ProductUpload = () => {
                                     <MenuItem value="M">M</MenuItem>
                                     <MenuItem value="L">L</MenuItem>
                                     <MenuItem value="XL">XL</MenuItem>
-                                    <MenuItem value="XXL">XXL</MenuItem>
+                                    <MenuItem value="6">6</MenuItem>
+                                    <MenuItem value="7">7</MenuItem>
+                                    <MenuItem value="8">8</MenuItem>
+                                    <MenuItem value="9">9</MenuItem>
+                                    <MenuItem value="10">10</MenuItem>
+                                    <MenuItem value="11">11</MenuItem>
+                                    <MenuItem value="12">12</MenuItem>
                                 </Select>
                             </div>
 

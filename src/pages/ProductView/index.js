@@ -35,7 +35,7 @@ const ProductView = () => {
     const GetProduct = async () => {
 
         try {
-            const response = await axios.get(`http://localhost:5000/products/${id}`);
+            const response = await axios.get(`${process.env.REACT_APP_SERVER_URL}/products/${id}`);
             setProduct(response?.data?.product);
         } catch (error) {
             console.log("Error in getting product", error);
@@ -44,7 +44,7 @@ const ProductView = () => {
 
     const GetReviews = async () => {
         try {
-            const response = await axios.get(`http://localhost:5000/review/${id}`);
+            const response = await axios.get(`${process.env.REACT_APP_SERVER_URL}/review/${id}`);
             setReviews(response?.data?.reviews);
         } catch (error) {
             console.log("Error in getting reviews", error);

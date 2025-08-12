@@ -38,7 +38,7 @@ const Header = () => {
     const getUserProfile = async () => {
         try {
 
-            const response = await get('http://localhost:5000/users/profile');
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
 
             if (response?.data?.isLogin) {
                 setUser(response?.data?.user);
@@ -52,7 +52,7 @@ const Header = () => {
 
     const Logout = async () => {
         try {
-            const response = await create('http://localhost:5000/auth/logout', {});
+            const response = await create(`${process.env.REACT_APP_SERVER_URL}/auth/logout`, {});
 
             if (response?.data?.success) {
                 setIsLogin(false);

@@ -19,7 +19,7 @@ const GetCategory = () => {
 
         context.setProgress(20);
         try {
-            const response = await getAll('http://localhost:5000/subcategory?page=1&PerPage=5&category=""');
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/subcategory?page=1&PerPage=5`);
             setSubCategorylist(response?.data?.subcategory);
             setTotalPage(response?.data?.totalPage);
             context.setProgress(100);
@@ -32,7 +32,7 @@ const GetCategory = () => {
     const deleteSubCategory = async (id) => {
         try {
 
-            const response = await deletes(`http://localhost:5000/subcategory/${id}`)
+            const response = await deletes(`${process.env.REACT_APP_SERVER_URL}/subcategory/${id}`)
             console.log(response?.data);
             subcategoryList();
 
@@ -44,7 +44,7 @@ const GetCategory = () => {
     const fetchData = async (e, page) => {
         context.setProgress(20);
         try {
-            const response = await getAll(`http://localhost:5000/subcategory?page=${page}&PerPage=5`);
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/subcategory?page=${page}&PerPage=5`);
             setSubCategorylist(response?.data?.subcategory);
             console.log('subc',response?.data?.subcategory)
             context.setProgress(100);

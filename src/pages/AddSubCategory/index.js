@@ -43,11 +43,10 @@ const AddSubcategory = () => {
         context.setProgress(20);
 
         try {
-            const response = await create('http://localhost:5000/subcategory/create', SubCategory);
+            const response = await create(`${process.env.REACT_APP_SERVER_URL}/subcategory/create`, SubCategory);
             setisloading(false);
             context.setProgress(100);
 
-            console.log('This is sub category',response?.data);
             context.setalertBox({
                 open: true,
                 color: 'success',
@@ -82,7 +81,7 @@ const AddSubcategory = () => {
 
     const GetCategory = async ()=>{
         try {
-            const response = await getAll('http://localhost:5000/categories?page=-1')
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/categories?page=-1`)
             setCategory(response?.data?.categories)
         } catch (error) {
             

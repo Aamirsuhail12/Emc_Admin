@@ -58,9 +58,8 @@ const Dashboard = () => {
     const getProducts = async () => {
 
         try {
-            const response = await getAll('http://localhost:5000/products?page=1')
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/products?page=1`)
             setTotalPage(response?.data?.totalPage)
-            console.log('products', response?.data?.products);
             setProducts(response?.data?.products);
         } catch (error) {
             console.log('Error in Getting Products.', error);
@@ -70,7 +69,7 @@ const Dashboard = () => {
     const fetchData = async (e, page) => {
 
         try {
-            const response = await getAll(`http://localhost:5000/products?page=${page}&PerPage=4`)
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/products?page=${page}&PerPage=4`)
             setTotalPage(response?.data?.totalPage)
             setProducts(response?.data?.products);
         } catch (error) {
@@ -79,8 +78,8 @@ const Dashboard = () => {
     }
     const DeleteProduct = async (id) => {
         try {
-            const response = await deletes(`http://localhost:5000/products/${id}`);
-            console.log(response?.data);
+            const response = await deletes(`${process.env.REACT_APP_SERVER_URL}/products/${id}`);
+            
             getProducts();
         } catch (error) {
             console.log('Error in deleting product.', error)

@@ -44,7 +44,7 @@ const EditSubCategory = () => {
         context.setProgress(20);
 
         try {
-            const response = await update(`http://localhost:5000/subcategory/${id}`, SubCategory);
+            const response = await update(`${process.env.REACT_APP_SERVER_URL}/subcategory/${id}`, SubCategory);
             setisloading(false);
             context.setProgress(100);
 
@@ -82,7 +82,7 @@ const EditSubCategory = () => {
 
     const GetCategory = async ()=>{
         try {
-            const response = await getAll('http://localhost:5000/categories?page=-1')
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/categories?page=-1`)
             setCategory(response?.data?.categories)
         } catch (error) {
             
@@ -93,7 +93,7 @@ const EditSubCategory = () => {
     const GetEditSubCategory = async ()=>{
        try {
         
-        const response = await get(`http://localhost:5000/subcategory/${id}`)
+        const response = await get(`${process.env.REACT_APP_SERVER_URL}/subcategory/${id}`)
         setSubCategory({
             category: response?.data?.category?._id,  // assuming response.data.category is an object
             subcategory: response?.data?.subcategory

@@ -39,11 +39,10 @@ const Addcategory = () => {
         context?.setProgress(20);
 
         try {
-            const response = await create('http://localhost:5000/categories/create', category);
+            const response = await create(`${process.env.REACT_APP_SERVER_URL}/categories/create`, category);
             setisloading(false);
             context?.setProgress(100);
 
-            console.log(response?.data);
             context.setalertBox({
                 open: true,
                 color: 'success',
@@ -81,11 +80,11 @@ const Addcategory = () => {
                 msg: "Image uploading....",
             });
 
-            const response = await uploads('http://localhost:5000/uploads', form_data);
-            console.log('uploaded Files', response?.data?.urls);
+            const response = await uploads(`${process.env.REACT_APP_SERVER_URL}/uploads`, form_data);
+            
             const img = [...images_, ...response?.data?.urls];
             setImages_([...images_, img])
-            console.log('images', img)
+            
             setCategory({
                 ...category,
                 images : img

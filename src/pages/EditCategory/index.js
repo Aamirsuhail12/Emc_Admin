@@ -41,11 +41,10 @@ const EditCategory = () => {
         context.setProgress(20);
 
         try {
-            const response = await update(`http://localhost:5000/categories/${id}`, category);
+            const response = await update(`${process.env.REACT_APP_SERVER_URL}/categories/${id}`, category);
             setisloading(false);
             context.setProgress(100);
 
-            console.log(response.data);
             context.setalertBox({
                 open: true,
                 color: 'success',
@@ -57,7 +56,7 @@ const EditCategory = () => {
                 color: ''
             })
         } catch (error) {
-            console.log('Error in updating category', error);
+            
             setisloading(false);
             context.setalertBox({
                 open: true,
@@ -84,7 +83,7 @@ const EditCategory = () => {
                 msg: "Image uploading....",
             });
 
-            const response = await uploads('http://localhost:5000/uploads', form_data);
+            const response = await uploads(`${process.env.REACT_APP_SERVER_URL}/uploads`, form_data);
             console.log('uploaded Files', response?.data?.urls);
             const img = [...images_, ...response?.data?.urls];
             setImages_([...images_, img])
@@ -118,7 +117,7 @@ const EditCategory = () => {
 
     const getEditCategory = async ()=>{
         try {
-            const response = await get(`http://localhost:5000/categories/${id}`);
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/categories/${id}`);
             setCategory(response?.data)
         } catch (error) {
             

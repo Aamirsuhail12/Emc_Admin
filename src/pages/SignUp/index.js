@@ -72,7 +72,7 @@ const Signup = () => {
 
         try {
             setIsloading(true);
-            const response = await create('http://localhost:5000/auth/signup', payload);
+            const response = await create(`${process.env.REACT_APP_SERVER_URL}/auth/signup`, payload);
             setIsloading(false);
             setPayload({
                 name: "",

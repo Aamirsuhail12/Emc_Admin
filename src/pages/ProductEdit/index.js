@@ -79,7 +79,7 @@ const ProductEdit = () => {
         setIsloading(true);
 
         try {
-            const response = await update(`http://localhost:5000/products/${id}`, product);
+            const response = await update(`${process.env.REACT_APP_SERVER_URL}/products/${id}`, product);
 
             context.setalertBox({
                 open: true,
@@ -155,7 +155,7 @@ const ProductEdit = () => {
     const CategoryList = async () => {
 
         try {
-            const response = await getAll('http://localhost:5000/categories?page=-1');
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/categories?page=-1`);
             setCategory(response?.data?.categories);
             console.log(response?.data?.categories);
         } catch (error) {
@@ -165,7 +165,7 @@ const ProductEdit = () => {
     const SubCategoryList = async () => {
 
         try {
-            const response = await getAll('http://localhost:5000/subcategory?page=-1&category=""');
+            const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/subcategory?page=-1&category=""`);
             console.log('Sub cat', response?.data?.subcategory)
             setSubCategory(response?.data?.subcategory);
         } catch (error) {
@@ -189,7 +189,7 @@ const ProductEdit = () => {
                 msg: "Image uploading....",
             });
 
-            const response = await uploads('http://localhost:5000/uploads', form_data);
+            const response = await uploads(`${process.env.REACT_APP_SERVER_URL}/uploads`, form_data);
             console.log('uploaded Files', response?.data?.urls);
             const img = response?.data?.urls;
             setImages_(img);
@@ -219,7 +219,7 @@ const ProductEdit = () => {
 
         try {
 
-            const response = await get(`http://localhost:5000/products/${id}`)
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/products/${id}`)
             console.log("This is edit product.", response?.data);
             setProduct({ ...response?.data.product, category: response?.data?.product?.category?._id, subcategory: response?.data?.product?.subcategory?._id });
         } catch (error) {
