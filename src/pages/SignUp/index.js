@@ -32,7 +32,7 @@ const Signup = () => {
         "password": "",
         "confirmpassword": "",
         "phone": "",
-        "isAdmin": true
+        "isAdmin": false
     });
 
     const navigate = useNavigate();
