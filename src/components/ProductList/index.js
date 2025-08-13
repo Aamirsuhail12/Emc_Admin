@@ -13,7 +13,7 @@ import { deletes, getAll } from "../../RestApi";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
-
+import { get } from "../../RestApi";
 const ProductList = () => {
 
     const context = React.useContext(Mycontext);

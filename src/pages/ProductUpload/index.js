@@ -1,6 +1,6 @@
 
 import { Button, private_excludeVariablesFromRoot } from "@mui/material";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import * as React from 'react';
@@ -13,7 +13,7 @@ import Box from '@mui/material/Box';
 import { ImFilePicture } from "react-icons/im";
 import { useNavigate } from "react-router";
 import { IoDiscOutline } from "react-icons/io5";
-
+import { get } from "../../RestApi";
 
 const ProductUpload = () => {
 

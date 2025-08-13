@@ -20,8 +20,8 @@ import { Mycontext } from "../../App";
 import Sidebar from "../Sidebar";
 import { Link } from "react-router-dom";
 
-import { useState } from "react";
-import { getAll, deletes } from "../../RestApi";
+import { useState ,useEffect} from "react";
+import { getAll, deletes,get } from "../../RestApi";
 
 const Dashboard = () => {
 

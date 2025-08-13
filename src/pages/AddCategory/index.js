@@ -10,6 +10,8 @@ import { create } from "../../RestApi";
 import { Link } from "react-router";
 import { uploads } from "../../RestApi";
 import { ImFilePicture } from "react-icons/im";
+import { get } from "../../RestApi";
+import { useEffect } from "react";
 const Addcategory = () => {
 
     const context = useContext(Mycontext);
