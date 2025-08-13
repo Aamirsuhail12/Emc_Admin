@@ -6,7 +6,9 @@ export const uploads = async (url, data) => {
 
     try {
         // const response = await axios.post(url, data,{headers : {"Content-Type" : 'multipart/form-data'}}, { timeout: 80000});
-        const response = await axios.post(url, data);
+        const response = await axios.post(url, data,{
+            withCredentials : true
+        });
         return response;
     } catch (error) {
         throw error;
@@ -43,7 +45,9 @@ export const getAll = async (url) => {
 
 export const deletes = async (url) => {
     try {
-        const response = await axios.delete(url);
+        const response = await axios.delete(url,{
+            withCredentials : true
+        });
         return response;
     } catch (error) {
         throw error;
@@ -64,7 +68,9 @@ export const update = async (url, data) => {
         throw 'error';
     }
     try {
-        const response = await axios.put(url, data);
+        const response = await axios.put(url, data,{
+            withCredentials : true
+        });
         return response;
     } catch (error) {
         throw error;

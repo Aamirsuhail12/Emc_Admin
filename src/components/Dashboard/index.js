@@ -82,6 +82,10 @@ const Dashboard = () => {
             
             getProducts();
         } catch (error) {
+            context.setalertBox({
+                open : true,
+                color : 'error',
+                msg : error?.response?.data?.msg === 'No token. unauthorized' ? 'login to contiue' : error?.response?.data?.msg})
             console.log('Error in deleting product.', error)
         }
     }
