@@ -19,7 +19,7 @@ import { MdOutlineLogout } from "react-icons/md";
 import { Link } from "react-router-dom";
 import { create, get } from "../../RestApi";
 
-const Header = () => {
+export const Header = () => {
 
     const context = useContext(Mycontext);
     const [isopen, setisopen] = useState(false);
@@ -202,6 +202,6 @@ const Header = () => {
         </div>
     );
 }
-    export default Header;
+    
 
   
