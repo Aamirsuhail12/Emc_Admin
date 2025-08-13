@@ -1,5 +1,4 @@
 
-import './Login.css';
 import { MdEmail } from "react-icons/md";
 import { RiLockPasswordFill } from "react-icons/ri";
 import { FaEye } from "react-icons/fa";
@@ -12,7 +11,7 @@ import { Mycontext } from '../../App';
 import { create } from '../../RestApi';
 import CircularProgress from '@mui/material/CircularProgress';
 
-const Login = () => {
+export const Login = () => {
 
     const [focusIdx, setfocusIdx] = useState(null);
     const [ispassword, setispassword] = useState(true);
@@ -164,6 +163,6 @@ const Login = () => {
 
 }
 
-export default Login;
+
 
 

@@ -1,5 +1,4 @@
 
-import './Signup.css';
 import { MdEmail } from "react-icons/md";
 import { RiLockPasswordFill } from "react-icons/ri";
 import { FaEye } from "react-icons/fa";
@@ -20,7 +19,7 @@ import Box from '@mui/material/Box';
 
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 
-const Signup = () => {
+export const Signup = () => {
 
     const [focusIdx, setfocusIdx] = useState(null);
     const [ispassword1, setispassword1] = useState(true);
@@ -299,5 +298,3 @@ const Signup = () => {
 );
 
 }
-
-export default Signup;
