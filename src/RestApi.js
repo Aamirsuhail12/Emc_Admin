@@ -45,9 +45,7 @@ export const getAll = async (url) => {
 
 export const deletes = async (url) => {
     try {
-        const response = await axios.delete(url,{
-            withCredentials : true
-        });
+        const response = await axios.delete(url);
         return response;
     } catch (error) {
         throw error;
