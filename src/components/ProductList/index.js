@@ -19,12 +19,33 @@ const ProductList = () => {
     const context = React.useContext(Mycontext);
     const [products, setProducts] = useState([]);
     const [totalPage, setTotalPage] = useState(null);
+
+    const [user, setUser] = useState({});
+    const [isLogin, setIsLogin] = useState(false);
+    const getUserProfile = async () => {
+        try {
+
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
+
+            if (response?.data?.isLogin) {
+                setUser(response?.data?.user);
+                setIsLogin(response?.data?.isLogin);
+
+            }
+        } catch (error) {
+            console.log('Erron in getting user profile', error);
+        }
+    }
+
+    useEffect(() => {
+        getUserProfile();
+    }, [])
     const getProducts = async () => {
 
         try {
             const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/products?page=1`)
             setTotalPage(response?.data?.totalPage)
-            
+
             setProducts(response?.data?.products);
         } catch (error) {
             console.log('Error in Getting Products.', error);
@@ -42,9 +63,27 @@ const ProductList = () => {
         }
     }
     const DeleteProduct = async (id) => {
+
+        if (isLogin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'login to contiue'
+            })
+            return;
+        }
+
+        if (user?.isAdmin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'Only admin can delete product'
+            })
+            return;
+        }
         try {
             const response = await deletes(`${process.env.REACT_APP_SERVER_URL}/products/${id}`);
-            
+
             getProducts();
         } catch (error) {
             console.log('Error in deleting product.', error)

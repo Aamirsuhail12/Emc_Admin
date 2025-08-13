@@ -33,6 +33,28 @@ const Dashboard = () => {
     const [products, setProducts] = useState([]);
     const [totalPage, setTotalPage] = useState(null);
 
+
+    const [user, setUser] = useState({});
+    const [isLogin, setIsLogin] = useState(false);
+    const getUserProfile = async () => {
+        try {
+
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
+
+            if (response?.data?.isLogin) {
+                setUser(response?.data?.user);
+                setIsLogin(response?.data?.isLogin);
+
+            }
+        } catch (error) {
+            console.log('Erron in getting user profile', error);
+        }
+    }
+
+    useEffect(() => {
+        getUserProfile();
+    }, [])
+
     const handleChangeShow = (event) => {
         setshow(event?.target?.value);
     };
@@ -77,15 +99,34 @@ const Dashboard = () => {
         }
     }
     const DeleteProduct = async (id) => {
+
+        if (isLogin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'login to contiue' 
+            })
+            return;
+        }
+
+        if(user?.isAdmin === false){
+               context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'Only admin can delete product' 
+            })
+            return;
+        }
         try {
             const response = await deletes(`${process.env.REACT_APP_SERVER_URL}/products/${id}`);
-            
+
             getProducts();
         } catch (error) {
             context.setalertBox({
-                open : true,
-                color : 'error',
-                msg : error?.response?.data?.msg === 'No token. unauthorized' ? 'login to contiue' : error?.response?.data?.msg})
+                open: true,
+                color: 'error',
+                msg: error?.response?.data?.msg === 'No token. unauthorized' ? 'login to contiue' : error?.response?.data?.msg
+            })
             console.log('Error in deleting product.', error)
         }
     }
@@ -94,14 +135,14 @@ const Dashboard = () => {
         context.setheadershow(true);
         getProducts();
     }, [])
-  
-    
+
+
     return (
         <div className="flex w-full body_ mt-[60px]">
-             
-             
-             <Sidebar />
-           
+
+
+            <Sidebar />
+
             <div className={`${context.toggle === true ? 'active' : 'notactive'} w-full md:w-[78%] bg-gray-200  ml-[20%] main-content p-4 flex flex-col overflow-hidden`}>
                 <div className="flex items-center flex-wrap">
                     <div className="w-full md:w-[68%] flex flex-wrap  gap-1 ">
@@ -250,7 +291,7 @@ const Dashboard = () => {
             </div>
         </div>
     )
-    
+
 }
 
 export default Dashboard;

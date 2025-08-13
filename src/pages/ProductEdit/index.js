@@ -42,9 +42,47 @@ const ProductEdit = () => {
         size: []
     })
 
+        const [user, setUser] = useState({});
+    const [isLogin, setIsLogin] = useState(false);
+    const getUserProfile = async () => {
+        try {
+
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
+
+            if (response?.data?.isLogin) {
+                setUser(response?.data?.user);
+                setIsLogin(response?.data?.isLogin);
+
+            }
+        } catch (error) {
+            console.log('Erron in getting user profile', error);
+        }
+    }
+
+        useEffect(() => {
+        getUserProfile();
+    }, [])
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+           if (isLogin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'login to contiue'
+            })
+            return;
+        }
+
+        if (user?.isAdmin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'Only admin can edit product'
+            })
+            return;
+        }
 
         setProduct({
             ...product,

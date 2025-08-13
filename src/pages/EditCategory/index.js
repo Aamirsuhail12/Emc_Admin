@@ -13,9 +13,9 @@ import { uploads } from "../../RestApi";
 import { ImFilePicture } from "react-icons/im";
 const EditCategory = () => {
 
-    let {id} = useParams();
+    let { id } = useParams();
     const context = useContext(Mycontext);
-    const [images_,setImages_] = useState([]);
+    const [images_, setImages_] = useState([]);
     const [category, setCategory] = useState({
         name: '',
         images: [],
@@ -24,9 +24,48 @@ const EditCategory = () => {
 
     const [isloading, setisloading] = useState(false);
 
+   const [user, setUser] = useState({});
+    const [isLogin, setIsLogin] = useState(false);
+    const getUserProfile = async () => {
+        try {
+
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
+
+            if (response?.data?.isLogin) {
+                setUser(response?.data?.user);
+                setIsLogin(response?.data?.isLogin);
+
+            }
+        } catch (error) {
+            console.log('Erron in getting user profile', error);
+        }
+    }
+
+        useEffect(() => {
+        getUserProfile();
+    }, [])
+
     const editCategory = async (e) => {
 
         e.preventDefault();
+
+         if (isLogin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'login to contiue'
+            })
+            return;
+        }
+
+        if (user?.isAdmin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'Only admin can edit category'
+            })
+            return;
+        }
 
         if (category?.name === '' || category?.images?.length === 0 || category?.color === '') {
 
@@ -56,7 +95,7 @@ const EditCategory = () => {
                 color: ''
             })
         } catch (error) {
-            
+
             setisloading(false);
             context.setalertBox({
                 open: true,
@@ -90,7 +129,7 @@ const EditCategory = () => {
             console.log('images', img)
             setCategory({
                 ...category,
-                images : img
+                images: img
             })
             context.setalertBox({
                 open: true,
@@ -115,19 +154,19 @@ const EditCategory = () => {
         })
     }
 
-    const getEditCategory = async ()=>{
+    const getEditCategory = async () => {
         try {
             const response = await get(`${process.env.REACT_APP_SERVER_URL}/categories/${id}`);
             setCategory(response?.data)
         } catch (error) {
-            
-            console.log('Error in getting editable category',error);
+
+            console.log('Error in getting editable category', error);
         }
     }
-    useEffect(()=>{
+    useEffect(() => {
 
         getEditCategory();
-    },[])
+    }, [])
     return (
         <div className="flex w-full  mt-[60px]">
 
@@ -158,11 +197,11 @@ const EditCategory = () => {
                         <h1 className="my-2">Media and Published</h1>
                         <div className="my-4 flex flex-wrap gap-3">
                             {
-                                category?.images && category?.images?.map((item,index)=>{
-                                    console.log('item',item)
-                                    return(
+                                category?.images && category?.images?.map((item, index) => {
+                                    console.log('item', item)
+                                    return (
                                         <div key={index} className="h-[200px] w-[200px] border-2 border-dashed rounded-[10px] my-4">
-                                            <img src={item} className="h-full w-full rounded-[10px]"/>
+                                            <img src={item} className="h-full w-full rounded-[10px]" />
                                         </div>
                                     )
                                 })

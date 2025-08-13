@@ -16,7 +16,7 @@ const AddSubcategory = () => {
     const context = useContext(Mycontext);
     const Redirect = useNavigate();
 
-    const [category,setCategory] = useState([])
+    const [category, setCategory] = useState([])
 
     const [SubCategory, setSubCategory] = useState({
         category: '',
@@ -25,10 +25,48 @@ const AddSubcategory = () => {
 
     const [isloading, setisloading] = useState(false);
 
+    const [user, setUser] = useState({});
+    const [isLogin, setIsLogin] = useState(false);
+    const getUserProfile = async () => {
+        try {
+
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
+
+            if (response?.data?.isLogin) {
+                setUser(response?.data?.user);
+                setIsLogin(response?.data?.isLogin);
+
+            }
+        } catch (error) {
+            console.log('Erron in getting user profile', error);
+        }
+    }
+
+        useEffect(() => {
+        getUserProfile();
+    }, [])
+
     const addSubCategory = async (e) => {
 
         e.preventDefault();
-        
+
+        if (isLogin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'login to contiue'
+            })
+            return;
+        }
+
+        if (user?.isAdmin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'Only admin can add subcategory'
+            })
+            return;
+        }
 
         if (SubCategory?.category === '' || SubCategory?.subcategory === '') {
 
@@ -79,18 +117,18 @@ const AddSubcategory = () => {
         })
     }
 
-    const GetCategory = async ()=>{
+    const GetCategory = async () => {
         try {
             const response = await getAll(`${process.env.REACT_APP_SERVER_URL}/categories?page=-1`)
             setCategory(response?.data?.categories)
         } catch (error) {
-            
-            console.log('Error in getting category',error);
+
+            console.log('Error in getting category', error);
         }
     }
-    useEffect(()=>{
+    useEffect(() => {
         GetCategory();
-    },[])
+    }, [])
     return (
         <div className="flex w-full  mt-[60px]">
 

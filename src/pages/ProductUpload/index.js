@@ -41,10 +41,48 @@ const ProductUpload = () => {
         size: []
     })
 
+    const [user, setUser] = useState({});
+    const [isLogin, setIsLogin] = useState(false);
+    const getUserProfile = async () => {
+        try {
+
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
+
+            if (response?.data?.isLogin) {
+                setUser(response?.data?.user);
+                setIsLogin(response?.data?.isLogin);
+
+            }
+        } catch (error) {
+            console.log('Erron in getting user profile', error);
+        }
+    }
+
+    useEffect(() => {
+        getUserProfile();
+    }, [])
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (isLogin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'login to contiue'
+            })
+            return;
+        }
+
+        if (user?.isAdmin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'Only admin can upload product'
+            })
+            return;
+        }
         setProduct({
             ...product,
             images: images_
@@ -118,7 +156,7 @@ const ProductUpload = () => {
         // console.log('product in handleProduct',e.target.name,e.target.value,typeof(e.target.value));
         setProduct({
             ...product,
-            [e.target.name]: ['price','oldPrice','countInStock','rating','discount'].includes(e.target.name) ? e.target.value === "" ? "" : Number(e.target.value) : e.target.value
+            [e.target.name]: ['price', 'oldPrice', 'countInStock', 'rating', 'discount'].includes(e.target.name) ? e.target.value === "" ? "" : Number(e.target.value) : e.target.value
         })
     }
 

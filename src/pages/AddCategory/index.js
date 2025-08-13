@@ -13,7 +13,7 @@ import { ImFilePicture } from "react-icons/im";
 const Addcategory = () => {
 
     const context = useContext(Mycontext);
-    const [images_,setImages_] = useState([]);
+    const [images_, setImages_] = useState([]);
     const [category, setCategory] = useState({
         name: '',
         images: [],
@@ -22,9 +22,49 @@ const Addcategory = () => {
 
     const [isloading, setisloading] = useState(false);
 
+    const [user, setUser] = useState({});
+    const [isLogin, setIsLogin] = useState(false);
+    const getUserProfile = async () => {
+        try {
+
+            const response = await get(`${process.env.REACT_APP_SERVER_URL}/users/profile`);
+
+            if (response?.data?.isLogin) {
+                setUser(response?.data?.user);
+                setIsLogin(response?.data?.isLogin);
+
+            }
+        } catch (error) {
+            console.log('Erron in getting user profile', error);
+        }
+    }
+
+    useEffect(() => {
+        getUserProfile();
+    }, [])
+
+
     const addCategory = async (e) => {
 
         e.preventDefault();
+
+        if (isLogin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'login to contiue'
+            })
+            return;
+        }
+
+        if (user?.isAdmin === false) {
+            context.setalertBox({
+                open: true,
+                color: 'error',
+                msg: 'Only admin can add category'
+            })
+            return;
+        }
 
         if (category?.name === '' || category?.images?.length === 0 || category?.color === '') {
 
@@ -81,13 +121,13 @@ const Addcategory = () => {
             });
 
             const response = await uploads(`${process.env.REACT_APP_SERVER_URL}/uploads`, form_data);
-            
+
             const img = [...images_, ...response?.data?.urls];
             setImages_([...images_, img])
-            
+
             setCategory({
                 ...category,
-                images : img
+                images: img
             })
             context.setalertBox({
                 open: true,
@@ -120,9 +160,9 @@ const Addcategory = () => {
                 <div className="flex justify-between flex-wrap  items-center bg-white p-4 rounded-[10px]">
                     <h2 className="text-[15px] md:text-[20px] font-semibold">Add Category</h2>
                     <div className="flex justify-center items-center gap-2">
-                        
+
                         <Button style={{ backgroundColor: '#E5E7EB', color: 'black', textTransform: 'none' }}>Dashboard</Button>
-                        
+
                         <span>/</span>
                         <Link to='/category/list'>
                             <Button style={{ backgroundColor: '#E5E7EB', color: 'black', textTransform: 'none' }}>Category List</Button>
@@ -143,11 +183,11 @@ const Addcategory = () => {
                         <h1 className="my-2">Media and Published</h1>
                         <div className="my-4 flex gap-3">
                             {
-                                category?.images && category?.images?.map((item,index)=>{
-                                    console.log('item',item)
-                                    return(
+                                category?.images && category?.images?.map((item, index) => {
+                                    console.log('item', item)
+                                    return (
                                         <div key={index} className="h-[200px] w-[200px] border-2 border-dashed rounded-[10px] my-4">
-                                            <img src={item} className="h-full w-full rounded-[10px]"/>
+                                            <img src={item} className="h-full w-full rounded-[10px]" />
                                         </div>
                                     )
                                 })
