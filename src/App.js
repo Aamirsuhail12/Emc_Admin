@@ -3,11 +3,11 @@
 import './App.css';
 import './AppResponsive.css';
 import React from 'react';
-// import Header from './components/Header/index.js' ;
+import Header from './components/Header/index.js' ;
 import Dashboard from './components/Dashboard';
 import { createContext, useState } from 'react';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
+import Login from './pages/Login/index.js';
+import Signup from './pages/Signup/index.js';
 import ProductList from './components/ProductList';
 import ProductEdit from './pages/ProductEdit';
 import ProductView from './pages/ProductView';
@@ -81,7 +81,7 @@ function App() {
           </Alert>
         </Snackbar>
 
-        {/* {headershow && <Header />} */}
+        {headershow && <Header />}
         <Routes>
           <Route path='/' element={<Dashboard />} />
           <Route path='/product' element={<ProductList />} />
